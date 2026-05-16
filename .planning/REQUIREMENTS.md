@@ -88,8 +88,6 @@
 
 ## Traceability
 
-Updated during roadmap creation.
-
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | INGEST-01 | Phase 1 | Pending |
@@ -97,30 +95,30 @@ Updated during roadmap creation.
 | INGEST-03 | Phase 1 | Pending |
 | INGEST-04 | Phase 1 | Pending |
 | INGEST-05 | Phase 1 | Pending |
-| EXTR-01 | Phase 1 | Pending |
-| EXTR-02 | Phase 1 | Pending |
-| EXTR-03 | Phase 1 | Pending |
-| EXTR-04 | Phase 1 | Pending |
-| CONFL-01 | Phase 1 | Pending |
-| CONFL-02 | Phase 1 | Pending |
-| CONFL-03 | Phase 1 | Pending |
-| CONFL-04 | Phase 1 | Pending |
-| CONFL-05 | Phase 1 | Pending |
-| COMP-01 | Phase 1 | Pending |
-| COMP-02 | Phase 1 | Pending |
-| COMP-03 | Phase 1 | Pending |
-| WIKI-01 | Phase 1 | Pending |
-| WIKI-02 | Phase 1 | Pending |
-| WIKI-03 | Phase 1 | Pending |
-| CLI-01 | Phase 1 | Pending |
-| CLI-02 | Phase 1 | Pending |
-| CLI-03 | Phase 1 | Pending |
-| CLI-04 | Phase 1 | Pending |
 | TEST-01 | Phase 1 | Pending |
 | TEST-02 | Phase 1 | Pending |
 | TEST-03 | Phase 1 | Pending |
-| TEST-04 | Phase 1 | Pending |
-| TEST-05 | Phase 1 | Pending |
+| EXTR-01 | Phase 2 | Pending |
+| EXTR-02 | Phase 2 | Pending |
+| EXTR-03 | Phase 2 | Pending |
+| EXTR-04 | Phase 2 | Pending |
+| CONFL-01 | Phase 2 | Pending |
+| CONFL-02 | Phase 2 | Pending |
+| CONFL-03 | Phase 2 | Pending |
+| CONFL-04 | Phase 2 | Pending |
+| CONFL-05 | Phase 2 | Pending |
+| CLI-01 | Phase 2 | Pending |
+| CLI-02 | Phase 2 | Pending |
+| TEST-04 | Phase 2 | Pending |
+| TEST-05 | Phase 2 | Pending |
+| COMP-01 | Phase 3 | Pending |
+| COMP-02 | Phase 3 | Pending |
+| COMP-03 | Phase 3 | Pending |
+| WIKI-01 | Phase 3 | Pending |
+| WIKI-02 | Phase 3 | Pending |
+| WIKI-03 | Phase 3 | Pending |
+| CLI-03 | Phase 3 | Pending |
+| CLI-04 | Phase 3 | Pending |
 
 **Coverage:**
 - v1 requirements: 29 total
@@ -129,4 +127,4 @@ Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-05-16*
-*Last updated: 2026-05-16 after initial definition*
+*Last updated: 2026-05-16 — phase assignments added after roadmap creation*

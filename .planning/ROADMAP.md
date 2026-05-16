@@ -1,0 +1,80 @@
+# Roadmap: Company Brain (Noledge)
+
+## Overview
+
+Three phases follow the mandatory build order: Foundation establishes the data contracts and ingestor so real Slack data flows in; Extraction and Conflict Core delivers the actual product value — detecting contradictory rules is the demo moment that justifies everything else; Compilation and Output turns resolved rules into consumable artifacts and completes the CLI. Nothing in Phase 3 is worth building until Phase 2's conflict detection works reliably.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Foundation** - Pydantic models, storage layer, Slack ingestor, and test fixtures — everything downstream depends on these contracts
+- [ ] **Phase 2: Extraction and Conflict Core** - LLM extraction, conflict detection, trust scoring, and human review CLI — this is the product
+- [ ] **Phase 3: Compilation and Output** - Compiler, wiki writer, and full CLI surface area
+
+## Phase Details
+
+### Phase 1: Foundation
+**Goal**: Normalized Slack data flows into the system with correct thread handling, bot filtering, and role assignment — providing the raw material that extraction depends on
+**Depends on**: Nothing (first phase)
+**Requirements**: INGEST-01, INGEST-02, INGEST-03, INGEST-04, INGEST-05, TEST-01, TEST-02, TEST-03
+**Success Criteria** (what must be TRUE):
+  1. User can run `ingest --source <file>` on a Slack export and find normalized RawMessage records written to disk, including thread replies
+  2. Bot messages and system messages are absent from the output without any manual filtering step
+  3. Known usernames in the export have author_role assigned; unmapped users show author_role as None
+  4. Test fixture exists with a pricing conflict, a refund exception, and noise messages that are clearly identifiable by reading the JSON
+  5. BaseIngestor interface exists such that adding a new parser requires implementing one class, not modifying any existing pipeline code
+**Plans**: TBD
+
+Plans:
+- [ ] 01-01: Pydantic models and storage layer
+- [ ] 01-02: Slack ingestor with thread handling and bot filtering
+- [ ] 01-03: Test fixtures
+
+### Phase 2: Extraction and Conflict Core
+**Goal**: The system surfaces contradictory rules buried in Slack history — showing users "you have 3 different refund policies, here they are" with trust score breakdowns and a human review checkpoint
+**Depends on**: Phase 1
+**Requirements**: EXTR-01, EXTR-02, EXTR-03, EXTR-04, CONFL-01, CONFL-02, CONFL-03, CONFL-04, CONFL-05, CLI-01, CLI-02, TEST-04, TEST-05
+**Success Criteria** (what must be TRUE):
+  1. User can run `python -m src.cli ingest` and then `python -m src.cli conflicts` and see a conflict report with trust score breakdowns (recency, role, corroboration components visible separately)
+  2. The pricing conflict in the test fixture is detected and displayed; noise messages produce zero extracted rules
+  3. Conflicts scoring above 0.75 are auto-resolved; conflicts below 0.75 are printed as HUMAN_REQUIRED and block downstream compilation
+  4. User can provide a config file mapping Slack user IDs to explicit role weights and see those weights reflected in the conflict report
+  5. Every extracted rule in the output traces back to a source message timestamp (source_ts present and non-null)
+**Plans**: TBD
+
+Plans:
+- [ ] 02-01: LLM client wrapper and extraction prompt
+- [ ] 02-02: Extractor with chunking and provenance
+- [ ] 02-03: Conflict resolver with trust scoring and human review
+
+### Phase 3: Compilation and Output
+**Goal**: Resolved rules become structured Skill JSON files and human-readable wiki pages; the full CLI surface is complete and validates correctly
+**Depends on**: Phase 2
+**Requirements**: COMP-01, COMP-02, COMP-03, WIKI-01, WIKI-02, WIKI-03, CLI-03, CLI-04
+**Success Criteria** (what must be TRUE):
+  1. User can run the pipeline end-to-end on the test fixture and find a valid Skill JSON file in skills/ and a Markdown page in wiki/processes/ with no manual steps between conflict resolution and wiki output
+  2. User can run `python -m src.cli lint` and see a pass/fail report listing any skills/ files that violate the Pydantic schema by name
+  3. User can run `python -m src.cli query "<text>"` and see matching content from skills/ and wiki/ returned to the terminal
+  4. wiki/index.md and wiki/log.md are updated automatically after each compilation run without manual editing
+**Plans**: TBD
+
+Plans:
+- [ ] 03-01: Compiler and Pydantic validation
+- [ ] 03-02: Wiki writer and log management
+- [ ] 03-03: Full CLI (lint, query) and end-to-end smoke test
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Foundation | 0/3 | Not started | - |
+| 2. Extraction and Conflict Core | 0/3 | Not started | - |
+| 3. Compilation and Output | 0/3 | Not started | - |
