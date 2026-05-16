@@ -28,12 +28,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Known usernames in the export have author_role assigned; unmapped users show author_role as None
   4. Test fixture exists with a pricing conflict, a refund exception, and noise messages that are clearly identifiable by reading the JSON
   5. BaseIngestor interface exists such that adding a new parser requires implementing one class, not modifying any existing pipeline code
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: Pydantic models and storage layer
-- [ ] 01-02: Slack ingestor with thread handling and bot filtering
-- [ ] 01-03: Test fixtures
+- [ ] 01-01-PLAN.md — Pydantic models (RawMessage), BaseIngestor ABC, storage I/O layer, Typer CLI scaffold
+- [ ] 01-02-PLAN.md — SlackIngestor with thread handling, bot filtering, and role assignment (TDD)
+- [ ] 01-03-PLAN.md — Test fixtures: sample_slack.json, users.json, pytest conftest
 
 ### Phase 2: Extraction and Conflict Core
 **Goal**: The system surfaces contradictory rules buried in Slack history — showing users "you have 3 different refund policies, here they are" with trust score breakdowns and a human review checkpoint
