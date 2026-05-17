@@ -15,6 +15,13 @@ app = typer.Typer(
 console = Console()
 
 
+@app.callback(invoke_without_command=True)
+def main(ctx: typer.Context) -> None:
+    """Noledge CLI — run a subcommand. Use --help for available commands."""
+    if ctx.invoked_subcommand is None:
+        typer.echo(ctx.get_help())
+
+
 @app.command()
 def ingest(
     source: Path = typer.Option(
