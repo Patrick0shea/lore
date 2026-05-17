@@ -46,12 +46,12 @@ Plans:
   3. Conflicts scoring above 0.75 are auto-resolved; conflicts below 0.75 are printed as HUMAN_REQUIRED and block downstream compilation
   4. User can provide a config file mapping Slack user IDs to explicit role weights and see those weights reflected in the conflict report
   5. Every extracted rule in the output traces back to a source message timestamp (source_ts present and non-null)
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: LLM client wrapper and extraction prompt
-- [ ] 02-02: Extractor with chunking and provenance
-- [ ] 02-03: Conflict resolver with trust scoring and human review
+- [ ] 02-01-PLAN.md — Pydantic data contracts (ExtractedRule, ConflictGroup, TrustBreakdown, RoleConfig) and storage extension
+- [ ] 02-02-PLAN.md — RuleExtractor with thread-first chunking and provenance validation (TDD)
+- [ ] 02-03-PLAN.md — ConflictResolver with trust scoring, conflicts CLI subcommand, and resolver tests
 
 ### Phase 3: Compilation and Output
 **Goal**: Resolved rules become structured Skill JSON files and human-readable wiki pages; the full CLI surface is complete and validates correctly
