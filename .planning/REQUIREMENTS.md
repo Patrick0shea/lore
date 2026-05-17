@@ -49,9 +49,9 @@
 
 ### Tests & Fixtures
 
-- [ ] **TEST-01**: tests/fixtures/sample_slack.json exists with ~20 messages across 2 threads containing a pricing conflict (two authors giving contradicting values)
-- [ ] **TEST-02**: Test fixture contains a refund rule with an exception for annual customers
-- [ ] **TEST-03**: Test fixture contains noise messages that should produce zero extracted rules (validates extractor doesn't hallucinate)
+- [x] **TEST-01**: tests/fixtures/sample_slack.json exists with ~20 messages across 2 threads containing a pricing conflict (two authors giving contradicting values)
+- [x] **TEST-02**: Test fixture contains a refund rule with an exception for annual customers
+- [x] **TEST-03**: Test fixture contains noise messages that should produce zero extracted rules (validates extractor doesn't hallucinate)
 - [ ] **TEST-04**: test_extractor.py passes: extracts at least one rule from the fixture, returns empty array for noise messages
 - [ ] **TEST-05**: test_conflict_resolver.py passes: detects the pricing conflict, applies trust scoring, auto-resolves or flags correctly based on score vs. 0.75 threshold
 
@@ -95,9 +95,9 @@
 | INGEST-03 | Phase 1 | Pending |
 | INGEST-04 | Phase 1 | Pending |
 | INGEST-05 | Phase 1 | Pending |
-| TEST-01 | Phase 1 | Pending |
-| TEST-02 | Phase 1 | Pending |
-| TEST-03 | Phase 1 | Pending |
+| TEST-01 | Phase 1 | Complete |
+| TEST-02 | Phase 1 | Complete |
+| TEST-03 | Phase 1 | Complete |
 | EXTR-01 | Phase 2 | Pending |
 | EXTR-02 | Phase 2 | Pending |
 | EXTR-03 | Phase 2 | Pending |

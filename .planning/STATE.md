@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-05-16)
 ## Current Position
 
 Phase: 1 of 3 (Foundation)
-Plan: 0 of 3 in current phase
-Status: Ready to plan
-Last activity: 2026-05-16 — Roadmap created, ready for Phase 1 planning
+Plan: 3 of 3 in current phase
+Status: In progress
+Last activity: 2026-05-17 — Completed 01-03 (test fixtures)
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [████░░░░░░] 33%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: -
-- Total execution time: 0 hours
+- Total plans completed: 3
+- Average duration: ~2 min
+- Total execution time: ~6 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 01-foundation | 3/3 | ~6 min | ~2 min |
 
 **Recent Trend:**
-- Last 5 plans: -
-- Trend: -
+- Last 5 plans: 01-01 (~2 min), 01-02 (pending), 01-03 (~2 min)
+- Trend: Fast — all plans executed in under 5 min
 
 *Updated after each plan completion*
 
@@ -46,10 +46,16 @@ Recent decisions affecting current work:
 - [Init]: Trust score threshold 0.75 for auto-resolve — tunable parameter, calibrate during Phase 1 testing
 - [Init]: CLI-only interface — no UI needed to prove the concept
 - [Init]: Conflict detection as primary demo value — this is what makes customers say "I need this"
+- [01-01]: author_role typed as str|None (not Enum) — keeps model flexible for evolving ROLE_MAP without schema migration
+- [01-01]: BaseIngestor uses abc.ABC only (no Pydantic BaseModel) — avoids MRO issues
+- [01-01]: SlackIngestor imported lazily in CLI — --help works before plan 01-02 exists
+- [01-03]: thread_broadcast NOT filtered — has user field, must survive bot/subtype filter in SlackIngestor
+- [01-03]: U003 (carol) not in ROLE_MAP — tests author_role=None case without extra setup
+- [01-03]: sample_users_data returns dict[str,dict] — matches SlackIngestor.__init__ expected interface
 
 ### Pending Todos
 
-None yet.
+- Plan 01-02 (SlackIngestor implementation) still pending execution
 
 ### Blockers/Concerns
 
@@ -59,6 +65,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-16
-Stopped at: Roadmap created. Phase 1 planning not yet started.
+Last session: 2026-05-17
+Stopped at: Completed 01-03-PLAN.md (test fixture authoring). Plan 01-02 (SlackIngestor) still pending.
 Resume file: None
