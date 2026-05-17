@@ -10,27 +10,27 @@ See: .planning/PROJECT.md (updated 2026-05-16)
 ## Current Position
 
 Phase: 1 of 3 (Foundation) — COMPLETE
-Plan: 3 of 3 in current phase — ALL DONE
+Plan: 4 of 4 in current phase — ALL DONE
 Status: Phase 1 complete, ready for Phase 2
-Last activity: 2026-05-17 — Completed 01-02 (SlackIngestor)
+Last activity: 2026-05-17 — Completed 01-04 (CLI multi-command fix)
 
 Progress: [████████░░] 66%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
+- Total plans completed: 4
 - Average duration: ~2 min
-- Total execution time: ~6 min
+- Total execution time: ~8 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation | 3/3 | ~6 min | ~2 min |
+| 01-foundation | 4/4 | ~8 min | ~2 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (~2 min), 01-02 (~2 min), 01-03 (~2 min)
+- Last 5 plans: 01-01 (~2 min), 01-02 (~2 min), 01-03 (~2 min), 01-04 (~2 min)
 - Trend: Fast — all plans executed in under 5 min
 
 *Updated after each plan completion*
@@ -56,6 +56,7 @@ Recent decisions affecting current work:
 - [01-02]: ROLE_MAP in slack_ingestor.py not base_ingestor.py — Slack-specific, future ingestors define own maps
 - [01-02]: load_users() returns {} on missing file (no raise) — CLI continues with user_id as author_name fallback
 - [01-02]: SlackIngestor accepts pre-loaded users dict — decouples file I/O from parsing, cleaner testability
+- [01-04]: @app.callback(invoke_without_command=True) forces multi-command mode — canonical Typer fix for single-command promotion issue
 
 ### Pending Todos
 
@@ -70,5 +71,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-05-17
-Stopped at: Completed 01-02-PLAN.md (SlackIngestor TDD). Phase 1 complete.
+Stopped at: Completed 01-04-PLAN.md (CLI multi-command fix). Phase 1 fully complete (4/4 plans).
 Resume file: None

@@ -34,7 +34,7 @@ Plans:
 - [x] 01-01-PLAN.md — Pydantic models (RawMessage), BaseIngestor ABC, storage I/O layer, Typer CLI scaffold
 - [x] 01-02-PLAN.md — SlackIngestor with thread handling, bot filtering, and role assignment (TDD)
 - [x] 01-03-PLAN.md — Test fixtures: sample_slack.json, users.json, pytest conftest
-- [ ] 01-04-PLAN.md — Gap closure: register `ingest` as named Typer subcommand (multi-command mode)
+- [x] 01-04-PLAN.md — Gap closure: register `ingest` as named Typer subcommand (multi-command mode)
 
 ### Phase 2: Extraction and Conflict Core
 **Goal**: The system surfaces contradictory rules buried in Slack history — showing users "you have 3 different refund policies, here they are" with trust score breakdowns and a human review checkpoint
@@ -76,6 +76,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 3/4 | Gap closure pending | 2026-05-17 |
+| 1. Foundation | 4/4 | Complete   | 2026-05-17 |
 | 2. Extraction and Conflict Core | 0/3 | Not started | - |
 | 3. Compilation and Output | 0/3 | Not started | - |
