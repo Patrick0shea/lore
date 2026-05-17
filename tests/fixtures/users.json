@@ -1,0 +1,29 @@
+[
+  {
+    "id": "U001",
+    "name": "alice",
+    "profile": {
+      "display_name": "alice",
+      "real_name": "Alice Chen",
+      "title": "Head of Support"
+    }
+  },
+  {
+    "id": "U002",
+    "name": "bob",
+    "profile": {
+      "display_name": "bob",
+      "real_name": "Bob Martinez",
+      "title": "Founder"
+    }
+  },
+  {
+    "id": "U003",
+    "name": "carol",
+    "profile": {
+      "display_name": "carol",
+      "real_name": "Carol Kim",
+      "title": "Engineer"
+    }
+  }
+]

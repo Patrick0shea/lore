@@ -1,0 +1,145 @@
+[
+  {
+    "type": "message",
+    "user": "U001",
+    "text": "Quick pricing update for everyone: enterprise plan is $500/month. That's the rate we quote going forward.",
+    "ts": "1700000001.000100",
+    "thread_ts": "1700000001.000100",
+    "reply_count": 1,
+    "replies": [
+      {"user": "U002", "ts": "1700000002.000100"}
+    ]
+  },
+  {
+    "type": "message",
+    "user": "U002",
+    "text": "Actually I just checked my notes from the last sales call — I told them enterprise is $450/month. Did we change it?",
+    "ts": "1700000002.000100",
+    "thread_ts": "1700000001.000100",
+    "parent_user_id": "U001"
+  },
+  {
+    "type": "message",
+    "user": "U001",
+    "text": "Our refund policy: no refunds after 30 days. Standard across all plans.",
+    "ts": "1700000010.000100",
+    "thread_ts": "1700000010.000100",
+    "reply_count": 1,
+    "replies": [
+      {"user": "U002", "ts": "1700000011.000100"}
+    ]
+  },
+  {
+    "type": "message",
+    "user": "U002",
+    "text": "There is an exception for annual customers — they get a 60-day window. We agreed on this last quarter.",
+    "ts": "1700000011.000100",
+    "thread_ts": "1700000010.000100",
+    "parent_user_id": "U001"
+  },
+  {
+    "type": "message",
+    "bot_id": "B0001",
+    "subtype": "bot_message",
+    "text": "Build passed: main branch",
+    "ts": "1700000020.000100"
+  },
+  {
+    "type": "message",
+    "bot_id": "B0002",
+    "text": "New Zendesk ticket #1042",
+    "ts": "1700000021.000100"
+  },
+  {
+    "type": "message",
+    "subtype": "channel_join",
+    "user": "U003",
+    "text": "<@U003> has joined the channel",
+    "ts": "1700000030.000100"
+  },
+  {
+    "type": "message",
+    "subtype": "channel_leave",
+    "user": "U003",
+    "text": "<@U003> has left the channel",
+    "ts": "1700000031.000100"
+  },
+  {
+    "type": "message",
+    "user": "U003",
+    "text": "Has anyone seen the new coffee machine in the kitchen?",
+    "ts": "1700000040.000100"
+  },
+  {
+    "type": "message",
+    "user": "U001",
+    "text": "LOL yes it's amazing",
+    "ts": "1700000041.000100"
+  },
+  {
+    "type": "message",
+    "user": "U002",
+    "text": ":+1:",
+    "ts": "1700000042.000100"
+  },
+  {
+    "type": "message",
+    "subtype": "thread_broadcast",
+    "user": "U001",
+    "text": "To summarize: enterprise pricing is $500/month — this is the official rate",
+    "ts": "1700000050.000100",
+    "thread_ts": "1700000001.000100",
+    "root": {
+      "ts": "1700000001.000100",
+      "thread_ts": "1700000001.000100"
+    }
+  },
+  {
+    "type": "message",
+    "user": "U002",
+    "text": "Hey @alice — what's the SLA on priority support? I told a customer 4 hours but I may have been wrong.",
+    "ts": "1700000060.000100"
+  },
+  {
+    "type": "message",
+    "user": "U001",
+    "text": "Priority SLA is 2 hours for P1 issues. 4 hours is for P2. Did you close the deal?",
+    "ts": "1700000061.000100"
+  },
+  {
+    "type": "message",
+    "user": "U003",
+    "text": "Are we doing a team lunch next Friday? I heard conflicting info.",
+    "ts": "1700000070.000100"
+  },
+  {
+    "type": "message",
+    "user": "U001",
+    "text": "Yes, Friday works. Noon at the usual spot.",
+    "ts": "1700000071.000100"
+  },
+  {
+    "type": "message",
+    "user": "U002",
+    "text": "Works for me.",
+    "ts": "1700000072.000100"
+  },
+  {
+    "type": "message",
+    "user": "U003",
+    "text": "Anyone know if we have a trial period for new customers?",
+    "ts": "1700000080.000100"
+  },
+  {
+    "type": "message",
+    "user": "U001",
+    "text": "Yes, 14-day free trial. No credit card required at signup.",
+    "ts": "1700000081.000100"
+  },
+  {
+    "type": "message",
+    "user": "U002",
+    "text": "I've been telling people it's a 30-day trial. Where is this written down?",
+    "ts": "1700000082.000100"
+  }
+]
