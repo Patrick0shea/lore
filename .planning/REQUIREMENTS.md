@@ -15,18 +15,18 @@
 
 ### Extraction
 
-- [ ] **EXTR-01**: System uses LLM to extract decision rules, pricing rules, exceptions, and escalation paths from message chunks; returns empty array when no rules exist
-- [ ] **EXTR-02**: Messages are chunked by thread first, then by token count (10-20 messages per LLM call) to prevent lost-in-the-middle failures
-- [ ] **EXTR-03**: Every ExtractedRule includes source provenance (source_ts field) linking back to the originating message
-- [ ] **EXTR-04**: ExtractedRule includes a scope field (e.g. "enterprise pricing", "free-tier refunds") to prevent phantom conflicts from same-keyword different-scope grouping
+- [x] **EXTR-01**: System uses LLM to extract decision rules, pricing rules, exceptions, and escalation paths from message chunks; returns empty array when no rules exist
+- [x] **EXTR-02**: Messages are chunked by thread first, then by token count (10-20 messages per LLM call) to prevent lost-in-the-middle failures
+- [x] **EXTR-03**: Every ExtractedRule includes source provenance (source_ts field) linking back to the originating message
+- [x] **EXTR-04**: ExtractedRule includes a scope field (e.g. "enterprise pricing", "free-tier refunds") to prevent phantom conflicts from same-keyword different-scope grouping
 
 ### Conflict Resolution
 
-- [ ] **CONFL-01**: System groups extracted rules by keyword topic to identify potential conflicts
-- [ ] **CONFL-02**: System computes trust score per conflicting rule: score = (recency × 0.4) + (role_weight × 0.4) + (corroboration × 0.2) with role_weights {founder: 1.0, head_of: 0.8, manager: 0.6, lead: 0.5, default: 0.3}
+- [x] **CONFL-01**: System groups extracted rules by keyword topic to identify potential conflicts
+- [x] **CONFL-02**: System computes trust score per conflicting rule: score = (recency × 0.4) + (role_weight × 0.4) + (corroboration × 0.2) with role_weights {founder: 1.0, head_of: 0.8, manager: 0.6, lead: 0.5, default: 0.3}
 - [ ] **CONFL-03**: CLI conflict report displays trust score breakdown (recency component, role component, corroboration component) for each candidate rule
-- [ ] **CONFL-04**: Operator can provide a config file mapping Slack user IDs to explicit role weights, overriding the title-based heuristic
-- [ ] **CONFL-05**: System auto-resolves conflicts where highest-scoring candidate exceeds 0.75; flags remaining conflicts as HUMAN_REQUIRED and prints to CLI
+- [x] **CONFL-04**: Operator can provide a config file mapping Slack user IDs to explicit role weights, overriding the title-based heuristic
+- [x] **CONFL-05**: System auto-resolves conflicts where highest-scoring candidate exceeds 0.75; flags remaining conflicts as HUMAN_REQUIRED and prints to CLI
 
 ### Compilation
 
@@ -52,7 +52,7 @@
 - [x] **TEST-01**: tests/fixtures/sample_slack.json exists with ~20 messages across 2 threads containing a pricing conflict (two authors giving contradicting values)
 - [x] **TEST-02**: Test fixture contains a refund rule with an exception for annual customers
 - [x] **TEST-03**: Test fixture contains noise messages that should produce zero extracted rules (validates extractor doesn't hallucinate)
-- [ ] **TEST-04**: test_extractor.py passes: extracts at least one rule from the fixture, returns empty array for noise messages
+- [x] **TEST-04**: test_extractor.py passes: extracts at least one rule from the fixture, returns empty array for noise messages
 - [ ] **TEST-05**: test_conflict_resolver.py passes: detects the pricing conflict, applies trust scoring, auto-resolves or flags correctly based on score vs. 0.75 threshold
 
 ## v2 Requirements
@@ -98,18 +98,18 @@
 | TEST-01 | Phase 1 | Complete |
 | TEST-02 | Phase 1 | Complete |
 | TEST-03 | Phase 1 | Complete |
-| EXTR-01 | Phase 2 | Pending |
-| EXTR-02 | Phase 2 | Pending |
-| EXTR-03 | Phase 2 | Pending |
-| EXTR-04 | Phase 2 | Pending |
-| CONFL-01 | Phase 2 | Pending |
-| CONFL-02 | Phase 2 | Pending |
+| EXTR-01 | Phase 2 | Complete |
+| EXTR-02 | Phase 2 | Complete |
+| EXTR-03 | Phase 2 | Complete |
+| EXTR-04 | Phase 2 | Complete |
+| CONFL-01 | Phase 2 | Complete |
+| CONFL-02 | Phase 2 | Complete |
 | CONFL-03 | Phase 2 | Pending |
-| CONFL-04 | Phase 2 | Pending |
-| CONFL-05 | Phase 2 | Pending |
+| CONFL-04 | Phase 2 | Complete |
+| CONFL-05 | Phase 2 | Complete |
 | CLI-01 | Phase 2 | Pending |
 | CLI-02 | Phase 2 | Pending |
-| TEST-04 | Phase 2 | Pending |
+| TEST-04 | Phase 2 | Complete |
 | TEST-05 | Phase 2 | Pending |
 | COMP-01 | Phase 3 | Pending |
 | COMP-02 | Phase 3 | Pending |

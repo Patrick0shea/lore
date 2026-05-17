@@ -5,33 +5,33 @@
 See: .planning/PROJECT.md (updated 2026-05-16)
 
 **Core value:** Surface the fact that your team has contradictory processes — "you have 3 different refund policies, here they are" — so companies can see and resolve what's buried in their Slack history.
-**Current focus:** Phase 2 in progress — data contracts complete, extraction pipeline next
+**Current focus:** Phase 2 in progress — extraction pipeline complete, conflict detection next
 
 ## Current Position
 
 Phase: 2 of 3 (Extraction and Conflict Core) — IN PROGRESS
-Plan: 1 of 3 in current phase — DONE (02-02 next)
-Status: 02-01 complete, data contracts locked for 02-02 and 02-03
-Last activity: 2026-05-17 — Completed 02-01 (Pydantic data contracts and storage extension)
+Plan: 2 of 3 in current phase — DONE (02-03 next)
+Status: 02-02 complete, RuleExtractor with mocked tests locked for 02-03
+Last activity: 2026-05-17 — Completed 02-02 (RuleExtractor with thread-first chunking and TDD)
 
-Progress: [████████░░] 70%
+Progress: [████████░░] 77%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
+- Total plans completed: 6
 - Average duration: ~2 min
-- Total execution time: ~10 min
+- Total execution time: ~13 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 4/4 | ~8 min | ~2 min |
-| 02-extraction-and-conflict-core | 1/3 | ~2 min | ~2 min |
+| 02-extraction-and-conflict-core | 2/3 | ~5 min | ~2.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (~2 min), 01-02 (~2 min), 01-03 (~2 min), 01-04 (~2 min), 02-01 (~2 min)
+- Last 5 plans: 01-02 (~2 min), 01-03 (~2 min), 01-04 (~2 min), 02-01 (~2 min), 02-02 (~3 min)
 - Trend: Fast — all plans executed in under 5 min
 
 *Updated after each plan completion*
@@ -61,11 +61,13 @@ Recent decisions affecting current work:
 - [02-01]: TRUST_THRESHOLD constant deferred to src/conflict/resolver.py (plan 02-03) — belongs with resolution logic, not data contracts
 - [02-01]: ExtractedRule.source_ts stored as str (not float) — preserves Slack timestamp precision (e.g., "1700000001.000100")
 - [02-01]: save_rules() uses join of model_dump_json() — exact same pattern as save_messages() for consistency
+- [02-02]: Client injection over module-level anthropic import — tests pass MagicMock directly, no live API key needed
+- [02-02]: source_ts validation drops hallucinated rules silently (warning log only) — Phase 2 tolerance policy
+- [02-02]: MODEL constant has TODO deprecation comment — migrate to claude-sonnet-4-6 before 2026-06-15
 
 ### Pending Todos
 
-- 02-02: LLM extraction pipeline (uses ExtractedRule, ExtractionBatch, save_rules from 02-01)
-- 02-03: Conflict detection and resolver (uses ConflictGroup, RoleConfig from 02-01)
+- 02-03: Conflict detection and resolver (uses ConflictGroup, RoleConfig from 02-01; RuleExtractor from 02-02)
 
 ### Blockers/Concerns
 
@@ -76,5 +78,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-05-17
-Stopped at: Completed 02-01-PLAN.md (Pydantic data contracts). Phase 2: 1/3 plans done.
+Stopped at: Completed 02-02-PLAN.md (RuleExtractor with TDD). Phase 2: 2/3 plans done.
 Resume file: None
