@@ -8,9 +8,9 @@
 ### Ingestion
 
 - [ ] **INGEST-01**: User can run `ingest --source <file>` on a Slack export JSON and receive normalized RawMessage records written to raw/slack/processed/
-- [ ] **INGEST-02**: Ingestor traverses thread replies via thread_ts so reply messages are included in extraction context (not just top-level messages)
-- [ ] **INGEST-03**: Ingestor filters out bot messages (by bot_id presence) and system messages (by subtype) before producing RawMessage records
-- [ ] **INGEST-04**: Ingestor applies hardcoded role map to assign author_role to known usernames; unmapped users get author_role = None
+- [x] **INGEST-02**: Ingestor traverses thread replies via thread_ts so reply messages are included in extraction context (not just top-level messages)
+- [x] **INGEST-03**: Ingestor filters out bot messages (by bot_id presence) and system messages (by subtype) before producing RawMessage records
+- [x] **INGEST-04**: Ingestor applies hardcoded role map to assign author_role to known usernames; unmapped users get author_role = None
 - [ ] **INGEST-05**: Ingestor implements abstract BaseIngestor interface so future source parsers (Teams, email) can be added without changing downstream code
 
 ### Extraction
@@ -91,9 +91,9 @@
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | INGEST-01 | Phase 1 | Pending |
-| INGEST-02 | Phase 1 | Pending |
-| INGEST-03 | Phase 1 | Pending |
-| INGEST-04 | Phase 1 | Pending |
+| INGEST-02 | Phase 1 | Complete |
+| INGEST-03 | Phase 1 | Complete |
+| INGEST-04 | Phase 1 | Complete |
 | INGEST-05 | Phase 1 | Pending |
 | TEST-01 | Phase 1 | Complete |
 | TEST-02 | Phase 1 | Complete |

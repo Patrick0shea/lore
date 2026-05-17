@@ -12,7 +12,7 @@ Three phases follow the mandatory build order: Foundation establishes the data c
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - Pydantic models, storage layer, Slack ingestor, and test fixtures — everything downstream depends on these contracts
+- [x] **Phase 1: Foundation** - Pydantic models, storage layer, Slack ingestor, and test fixtures — everything downstream depends on these contracts
 - [ ] **Phase 2: Extraction and Conflict Core** - LLM extraction, conflict detection, trust scoring, and human review CLI — this is the product
 - [ ] **Phase 3: Compilation and Output** - Compiler, wiki writer, and full CLI surface area
 
@@ -31,9 +31,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Pydantic models (RawMessage), BaseIngestor ABC, storage I/O layer, Typer CLI scaffold
-- [ ] 01-02-PLAN.md — SlackIngestor with thread handling, bot filtering, and role assignment (TDD)
-- [ ] 01-03-PLAN.md — Test fixtures: sample_slack.json, users.json, pytest conftest
+- [x] 01-01-PLAN.md — Pydantic models (RawMessage), BaseIngestor ABC, storage I/O layer, Typer CLI scaffold
+- [x] 01-02-PLAN.md — SlackIngestor with thread handling, bot filtering, and role assignment (TDD)
+- [x] 01-03-PLAN.md — Test fixtures: sample_slack.json, users.json, pytest conftest
 
 ### Phase 2: Extraction and Conflict Core
 **Goal**: The system surfaces contradictory rules buried in Slack history — showing users "you have 3 different refund policies, here they are" with trust score breakdowns and a human review checkpoint
@@ -75,6 +75,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/3 | Not started | - |
+| 1. Foundation | 3/3 | Complete | 2026-05-17 |
 | 2. Extraction and Conflict Core | 0/3 | Not started | - |
 | 3. Compilation and Output | 0/3 | Not started | - |
