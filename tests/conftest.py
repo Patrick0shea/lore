@@ -33,3 +33,11 @@ def sample_users_data() -> dict[str, dict]:
     """
     raw = json.loads((FIXTURES_DIR / "users.json").read_text(encoding="utf-8"))
     return {u["id"]: u for u in raw}
+
+
+@pytest.fixture(scope="session")
+def sample_slack_messages(sample_slack_path, sample_users_data):
+    """Return ingested RawMessage list from sample_slack.json fixture."""
+    from src.pipeline.slack_ingestor import SlackIngestor
+    ingestor = SlackIngestor(users=sample_users_data)
+    return ingestor.ingest(sample_slack_path)
