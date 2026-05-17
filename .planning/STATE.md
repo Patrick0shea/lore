@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-05-16)
 
 **Core value:** Surface the fact that your team has contradictory processes — "you have 3 different refund policies, here they are" — so companies can see and resolve what's buried in their Slack history.
-**Current focus:** Phase 2 in progress — extraction pipeline complete, conflict detection next
+**Current focus:** Phase 2 complete — all extraction and conflict detection plans done; Phase 3 next
 
 ## Current Position
 
-Phase: 2 of 3 (Extraction and Conflict Core) — IN PROGRESS
-Plan: 2 of 3 in current phase — DONE (02-03 next)
-Status: 02-02 complete, RuleExtractor with mocked tests locked for 02-03
-Last activity: 2026-05-17 — Completed 02-02 (RuleExtractor with thread-first chunking and TDD)
+Phase: 2 of 3 (Extraction and Conflict Core) — COMPLETE
+Plan: 3 of 3 in current phase — DONE (Phase 3 next)
+Status: 02-03 complete, full ingest->extract->conflicts pipeline operational
+Last activity: 2026-05-17 — Completed 02-03 (ConflictResolver, trust scoring, extract/conflicts CLI, 8-case test suite)
 
-Progress: [████████░░] 77%
+Progress: [██████████] 100% (Phase 2 complete)
 
 ## Performance Metrics
 
@@ -28,10 +28,10 @@ Progress: [████████░░] 77%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 4/4 | ~8 min | ~2 min |
-| 02-extraction-and-conflict-core | 2/3 | ~5 min | ~2.5 min |
+| 02-extraction-and-conflict-core | 3/3 | ~8 min | ~2.7 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-02 (~2 min), 01-03 (~2 min), 01-04 (~2 min), 02-01 (~2 min), 02-02 (~3 min)
+- Last 5 plans: 01-03 (~2 min), 01-04 (~2 min), 02-01 (~2 min), 02-02 (~3 min), 02-03 (~3 min)
 - Trend: Fast — all plans executed in under 5 min
 
 *Updated after each plan completion*
@@ -64,10 +64,14 @@ Recent decisions affecting current work:
 - [02-02]: Client injection over module-level anthropic import — tests pass MagicMock directly, no live API key needed
 - [02-02]: source_ts validation drops hallucinated rules silently (warning log only) — Phase 2 tolerance policy
 - [02-02]: MODEL constant has TODO deprecation comment — migrate to claude-sonnet-4-6 before 2026-06-15
+- [02-03]: SINGLETON_CORROBORATION=1.0 — no peers means no contradiction, treated as full corroboration
+- [02-03]: group_by_keyword() uses greedy single-pass assignment — adequate for current scale, revisit with graph approach if rule count exceeds thousands
+- [02-03]: conflicts CLI exits 0 when no rules directory found — graceful not error, user may not have run extract yet
+- [02-03]: conflicts CLI exits 1 only on HUMAN_REQUIRED — enables CI/CD pipeline gating
 
 ### Pending Todos
 
-- 02-03: Conflict detection and resolver (uses ConflictGroup, RoleConfig from 02-01; RuleExtractor from 02-02)
+- Phase 3: Compilation and output (if planned)
 
 ### Blockers/Concerns
 
@@ -78,5 +82,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-05-17
-Stopped at: Completed 02-02-PLAN.md (RuleExtractor with TDD). Phase 2: 2/3 plans done.
+Stopped at: Completed 02-03-PLAN.md (ConflictResolver, CLI pipeline, resolver tests). Phase 2: 3/3 plans COMPLETE.
 Resume file: None

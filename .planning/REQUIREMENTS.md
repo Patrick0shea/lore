@@ -24,7 +24,7 @@
 
 - [x] **CONFL-01**: System groups extracted rules by keyword topic to identify potential conflicts
 - [x] **CONFL-02**: System computes trust score per conflicting rule: score = (recency × 0.4) + (role_weight × 0.4) + (corroboration × 0.2) with role_weights {founder: 1.0, head_of: 0.8, manager: 0.6, lead: 0.5, default: 0.3}
-- [ ] **CONFL-03**: CLI conflict report displays trust score breakdown (recency component, role component, corroboration component) for each candidate rule
+- [x] **CONFL-03**: CLI conflict report displays trust score breakdown (recency component, role component, corroboration component) for each candidate rule
 - [x] **CONFL-04**: Operator can provide a config file mapping Slack user IDs to explicit role weights, overriding the title-based heuristic
 - [x] **CONFL-05**: System auto-resolves conflicts where highest-scoring candidate exceeds 0.75; flags remaining conflicts as HUMAN_REQUIRED and prints to CLI
 
@@ -43,7 +43,7 @@
 ### CLI
 
 - [ ] **CLI-01**: User can run `python -m src.cli ingest --source <path>` to parse a Slack export and produce normalized records
-- [ ] **CLI-02**: User can run `python -m src.cli conflicts` to view all unresolved conflicts, see trust score breakdowns, and identify HUMAN_REQUIRED items requiring manual resolution
+- [x] **CLI-02**: User can run `python -m src.cli conflicts` to view all unresolved conflicts, see trust score breakdowns, and identify HUMAN_REQUIRED items requiring manual resolution
 - [ ] **CLI-03**: User can run `python -m src.cli lint` to validate all files in skills/ against the Skill Pydantic schema and report any invalid files
 - [ ] **CLI-04**: User can run `python -m src.cli query "<text>"` to search skills/ and wiki/ for keyword matches and return matching content
 
@@ -53,7 +53,7 @@
 - [x] **TEST-02**: Test fixture contains a refund rule with an exception for annual customers
 - [x] **TEST-03**: Test fixture contains noise messages that should produce zero extracted rules (validates extractor doesn't hallucinate)
 - [x] **TEST-04**: test_extractor.py passes: extracts at least one rule from the fixture, returns empty array for noise messages
-- [ ] **TEST-05**: test_conflict_resolver.py passes: detects the pricing conflict, applies trust scoring, auto-resolves or flags correctly based on score vs. 0.75 threshold
+- [x] **TEST-05**: test_conflict_resolver.py passes: detects the pricing conflict, applies trust scoring, auto-resolves or flags correctly based on score vs. 0.75 threshold
 
 ## v2 Requirements
 
@@ -104,13 +104,13 @@
 | EXTR-04 | Phase 2 | Complete |
 | CONFL-01 | Phase 2 | Complete |
 | CONFL-02 | Phase 2 | Complete |
-| CONFL-03 | Phase 2 | Pending |
+| CONFL-03 | Phase 2 | Complete |
 | CONFL-04 | Phase 2 | Complete |
 | CONFL-05 | Phase 2 | Complete |
 | CLI-01 | Phase 2 | Pending |
-| CLI-02 | Phase 2 | Pending |
+| CLI-02 | Phase 2 | Complete |
 | TEST-04 | Phase 2 | Complete |
-| TEST-05 | Phase 2 | Pending |
+| TEST-05 | Phase 2 | Complete |
 | COMP-01 | Phase 3 | Pending |
 | COMP-02 | Phase 3 | Pending |
 | COMP-03 | Phase 3 | Pending |
