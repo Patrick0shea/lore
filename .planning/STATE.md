@@ -5,32 +5,33 @@
 See: .planning/PROJECT.md (updated 2026-05-16)
 
 **Core value:** Surface the fact that your team has contradictory processes — "you have 3 different refund policies, here they are" — so companies can see and resolve what's buried in their Slack history.
-**Current focus:** Phase 1 complete — Phase 2 next
+**Current focus:** Phase 2 in progress — data contracts complete, extraction pipeline next
 
 ## Current Position
 
-Phase: 1 of 3 (Foundation) — COMPLETE
-Plan: 4 of 4 in current phase — ALL DONE
-Status: Phase 1 complete, ready for Phase 2
-Last activity: 2026-05-17 — Completed 01-04 (CLI multi-command fix)
+Phase: 2 of 3 (Extraction and Conflict Core) — IN PROGRESS
+Plan: 1 of 3 in current phase — DONE (02-02 next)
+Status: 02-01 complete, data contracts locked for 02-02 and 02-03
+Last activity: 2026-05-17 — Completed 02-01 (Pydantic data contracts and storage extension)
 
-Progress: [████████░░] 66%
+Progress: [████████░░] 70%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
+- Total plans completed: 5
 - Average duration: ~2 min
-- Total execution time: ~8 min
+- Total execution time: ~10 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 4/4 | ~8 min | ~2 min |
+| 02-extraction-and-conflict-core | 1/3 | ~2 min | ~2 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (~2 min), 01-02 (~2 min), 01-03 (~2 min), 01-04 (~2 min)
+- Last 5 plans: 01-01 (~2 min), 01-02 (~2 min), 01-03 (~2 min), 01-04 (~2 min), 02-01 (~2 min)
 - Trend: Fast — all plans executed in under 5 min
 
 *Updated after each plan completion*
@@ -57,10 +58,14 @@ Recent decisions affecting current work:
 - [01-02]: load_users() returns {} on missing file (no raise) — CLI continues with user_id as author_name fallback
 - [01-02]: SlackIngestor accepts pre-loaded users dict — decouples file I/O from parsing, cleaner testability
 - [01-04]: @app.callback(invoke_without_command=True) forces multi-command mode — canonical Typer fix for single-command promotion issue
+- [02-01]: TRUST_THRESHOLD constant deferred to src/conflict/resolver.py (plan 02-03) — belongs with resolution logic, not data contracts
+- [02-01]: ExtractedRule.source_ts stored as str (not float) — preserves Slack timestamp precision (e.g., "1700000001.000100")
+- [02-01]: save_rules() uses join of model_dump_json() — exact same pattern as save_messages() for consistency
 
 ### Pending Todos
 
-- Phase 2 (extraction) can begin: fixture has 3 identifiable conflicts for LLM extraction testing
+- 02-02: LLM extraction pipeline (uses ExtractedRule, ExtractionBatch, save_rules from 02-01)
+- 02-03: Conflict detection and resolver (uses ConflictGroup, RoleConfig from 02-01)
 
 ### Blockers/Concerns
 
@@ -71,5 +76,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-05-17
-Stopped at: Completed 01-04-PLAN.md (CLI multi-command fix). Phase 1 fully complete (4/4 plans).
+Stopped at: Completed 02-01-PLAN.md (Pydantic data contracts). Phase 2: 1/3 plans done.
 Resume file: None
