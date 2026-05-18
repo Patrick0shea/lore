@@ -4,6 +4,7 @@ from pathlib import Path
 
 from src.models.raw_message import RawMessage
 from src.models.extracted_rule import ExtractedRule
+from src.models.skill import Skill
 
 
 def save_messages(messages: list[RawMessage], path: Path) -> None:
@@ -38,3 +39,16 @@ def load_rules(path: Path) -> list[ExtractedRule]:
     """Read a JSON file produced by save_rules() and return ExtractedRule instances."""
     raw = json.loads(path.read_text(encoding="utf-8"))
     return [ExtractedRule.model_validate(item) for item in raw]
+
+
+def save_skill(skill: Skill, skills_dir: Path) -> Path:
+    """Write a Skill to skills/{skill_name}.json. Creates dir if missing. Returns path written."""
+    skills_dir.mkdir(parents=True, exist_ok=True)
+    out_path = skills_dir / f"{skill.skill_name}.json"
+    out_path.write_text(skill.model_dump_json(indent=2), encoding="utf-8")
+    return out_path
+
+
+def load_skill(path: Path) -> Skill:
+    """Read a JSON file produced by save_skill() and return a Skill instance."""
+    return Skill.model_validate_json(path.read_text(encoding="utf-8"))
