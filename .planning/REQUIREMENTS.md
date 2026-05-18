@@ -36,9 +36,9 @@
 
 ### Wiki Output
 
-- [ ] **WIKI-01**: System generates a human-readable Markdown wiki page per skill at wiki/processes/{skill_name}.md with: confidence score, version, source count, plain-English summary, decision rules as bullet points, conflicts resolved, source URLs
-- [ ] **WIKI-02**: System updates wiki/index.md to include the new skill page after each generation
-- [ ] **WIKI-03**: System appends a timestamped entry to wiki/log.md after each compilation run
+- [x] **WIKI-01**: System generates a human-readable Markdown wiki page per skill at wiki/processes/{skill_name}.md with: confidence score, version, source count, plain-English summary, decision rules as bullet points, conflicts resolved, source URLs
+- [x] **WIKI-02**: System updates wiki/index.md to include the new skill page after each generation
+- [x] **WIKI-03**: System appends a timestamped entry to wiki/log.md after each compilation run
 
 ### CLI
 
@@ -114,9 +114,9 @@
 | COMP-01 | Phase 3 | Complete |
 | COMP-02 | Phase 3 | Complete |
 | COMP-03 | Phase 3 | Complete |
-| WIKI-01 | Phase 3 | Pending |
-| WIKI-02 | Phase 3 | Pending |
-| WIKI-03 | Phase 3 | Pending |
+| WIKI-01 | Phase 3 | Complete |
+| WIKI-02 | Phase 3 | Complete |
+| WIKI-03 | Phase 3 | Complete |
 | CLI-03 | Phase 3 | Pending |
 | CLI-04 | Phase 3 | Pending |
 

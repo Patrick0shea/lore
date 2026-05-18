@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-05-16)
 
 **Core value:** Surface the fact that your team has contradictory processes — "you have 3 different refund policies, here they are" — so companies can see and resolve what's buried in their Slack history.
-**Current focus:** Phase 2 complete — all extraction and conflict detection plans done; Phase 3 next
+**Current focus:** Phase 3 in progress — 03-02 complete; WikiWriter and compile CLI done; 03-03 (final output/reporting) next
 
 ## Current Position
 
 Phase: 3 of 3 (Compilation and Output) — IN PROGRESS
-Plan: 1 of 3 in current phase — DONE
-Status: 03-01 complete, Skill model, SkillCompiler, and store extensions operational
-Last activity: 2026-05-18 — Completed 03-01 (Skill Pydantic model, SkillCompiler, save_skill/load_skill, 6-test suite)
+Plan: 2 of 3 in current phase — DONE
+Status: 03-02 complete, WikiWriter (WIKI-01/02/03), compile CLI subcommand, 7-test suite operational
+Last activity: 2026-05-18 — Completed 03-02 (WikiWriter, compile subcommand, tests/test_wiki_writer.py)
 
-Progress: [███▒▒▒▒▒▒▒] 33% (Phase 3: 1/3 plans complete)
+Progress: [██████▒▒▒▒] 67% (Phase 3: 2/3 plans complete)
 
 ## Performance Metrics
 
@@ -29,10 +29,10 @@ Progress: [███▒▒▒▒▒▒▒] 33% (Phase 3: 1/3 plans complete)
 |-------|-------|-------|----------|
 | 01-foundation | 4/4 | ~8 min | ~2 min |
 | 02-extraction-and-conflict-core | 3/3 | ~8 min | ~2.7 min |
-| 03-compilation-and-output | 1/3 | ~2 min | ~2 min |
+| 03-compilation-and-output | 2/3 | ~4 min | ~2 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-03 (~2 min), 01-04 (~2 min), 02-01 (~2 min), 02-02 (~3 min), 02-03 (~3 min)
+- Last 5 plans: 02-01 (~2 min), 02-02 (~3 min), 02-03 (~3 min), 03-01 (~2 min), 03-02 (~2 min)
 - Trend: Fast — all plans executed in under 5 min
 
 *Updated after each plan completion*
@@ -73,10 +73,14 @@ Recent decisions affecting current work:
 - [03-01]: confidence_score = mean of winning candidates' trust.total_score in AUTO_RESOLVED groups; 1.0 when no groups (uncontested rules have implicit full confidence)
 - [03-01]: ValidationError not caught in SkillCompiler.compile() — COMP-02 requires visible errors; CLI caller catches and displays context
 - [03-01]: MODEL constant duplicated in skill_compiler.py (not shared) — single-file scope is clearer at current scale
+- [03-02]: WikiWriter uses f-string composition only — no Jinja2 or other template engine, keeps dependencies minimal
+- [03-02]: _group_rules_by_scope uses id() comparison to track candidate membership — avoids Pydantic equality edge cases
+- [03-02]: compile gates on HUMAN_REQUIRED before any LLM call — exits 1 with blocking topic keywords list (COMP-02)
+- [03-02]: compile command uses @app.command(name="compile") with def compile_skills — avoids shadowing Python built-in
 
 ### Pending Todos
 
-- Phase 3: Compilation and output (if planned)
+- Phase 3: 03-03 (final plan — reporting/summary output)
 
 ### Blockers/Concerns
 
@@ -87,5 +91,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-05-18
-Stopped at: Completed 03-01-PLAN.md (Skill model, SkillCompiler, store extensions, 6-test suite). Phase 3: 1/3 plans complete.
+Stopped at: Completed 03-02-PLAN.md (WikiWriter, compile CLI subcommand, 7-test suite). Phase 3: 2/3 plans complete.
 Resume file: None

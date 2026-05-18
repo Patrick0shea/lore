@@ -65,8 +65,8 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — Skill Pydantic model, SkillCompiler (LLM-backed), store.py extensions, and test suite
-- [ ] 03-02-PLAN.md — WikiWriter (Markdown generation, index, log) and compile CLI subcommand
+- [x] 03-01-PLAN.md — Skill Pydantic model, SkillCompiler (LLM-backed), store.py extensions, and test suite
+- [x] 03-02-PLAN.md — WikiWriter (Markdown generation, index, log) and compile CLI subcommand
 - [ ] 03-03-PLAN.md — lint and query CLI subcommands and end-to-end smoke test
 
 ## Progress
@@ -78,4 +78,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete   | 2026-05-17 |
 | 2. Extraction and Conflict Core | 3/3 | Complete   | 2026-05-17 |
-| 3. Compilation and Output | 1/3 | In Progress|  |
+| 3. Compilation and Output | 2/3 | In Progress|  |
