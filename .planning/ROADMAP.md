@@ -62,12 +62,12 @@ Plans:
   2. User can run `python -m src.cli lint` and see a pass/fail report listing any skills/ files that violate the Pydantic schema by name
   3. User can run `python -m src.cli query "<text>"` and see matching content from skills/ and wiki/ returned to the terminal
   4. wiki/index.md and wiki/log.md are updated automatically after each compilation run without manual editing
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 03-01: Compiler and Pydantic validation
-- [ ] 03-02: Wiki writer and log management
-- [ ] 03-03: Full CLI (lint, query) and end-to-end smoke test
+- [ ] 03-01-PLAN.md — Skill Pydantic model, SkillCompiler (LLM-backed), store.py extensions, and test suite
+- [ ] 03-02-PLAN.md — WikiWriter (Markdown generation, index, log) and compile CLI subcommand
+- [ ] 03-03-PLAN.md — lint and query CLI subcommands and end-to-end smoke test
 
 ## Progress
 
