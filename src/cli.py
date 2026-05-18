@@ -203,5 +203,126 @@ def conflicts(
         raise typer.Exit(code=1)
 
 
+def _group_rules_by_scope(
+    all_rules: list,
+    groups: list,
+) -> dict:
+    """Group resolved rules and conflict groups by scope.
+
+    For each AUTO_RESOLVED group with a winning_rule: the winning rule is added
+    to scope_rules and the group to scope_groups for that scope.
+
+    For rules not appearing as a candidate in any conflict group (uncontested):
+    the rule is added to scope_rules for its scope (no associated conflict group).
+
+    Returns:
+        dict[str, tuple[list[ExtractedRule], list[ConflictGroup]]]
+    """
+    from collections import defaultdict
+
+    scope_rules: dict = defaultdict(list)
+    scope_groups: dict = defaultdict(list)
+
+    # Collect all rules that are candidates in any conflict group
+    candidate_rule_ids: set = set()
+    for group in groups:
+        for candidate in group.candidates:
+            candidate_rule_ids.add(id(candidate.rule))
+
+    # Add winning rules from AUTO_RESOLVED groups
+    for group in groups:
+        if group.resolution_status == "AUTO_RESOLVED" and group.winning_rule is not None:
+            scope = group.winning_rule.scope
+            scope_rules[scope].append(group.winning_rule)
+            scope_groups[scope].append(group)
+
+    # Add uncontested rules (not candidates in any conflict group)
+    for rule in all_rules:
+        if id(rule) not in candidate_rule_ids:
+            scope_rules[rule.scope].append(rule)
+
+    # Merge into final dict
+    result: dict = {}
+    for scope in scope_rules:
+        result[scope] = (scope_rules[scope], scope_groups.get(scope, []))
+
+    return result
+
+
+@app.command(name="compile")
+def compile_skills(
+    rules_dir: Path = typer.Option(Path("output/extracted"), "--rules-dir"),
+    skills_dir: Path = typer.Option(Path("skills"), "--skills-dir"),
+    wiki_dir: Path = typer.Option(Path("wiki"), "--wiki-dir"),
+) -> None:
+    """Compile resolved rules into Skill JSON files and wiki pages."""
+    import anthropic
+    from pydantic import ValidationError
+
+    from src.conflict.resolver import ConflictResolver
+    from src.pipeline.skill_compiler import SkillCompiler
+    from src.storage.store import load_rules, save_skill
+    from src.wiki.writer import WikiWriter
+
+    # 1. Load all rules
+    if not rules_dir.exists():
+        console.print(f"[yellow]No extracted rules directory found at {rules_dir}[/yellow]")
+        console.print("Run [bold]noledge extract[/bold] first to populate output/extracted/.")
+        raise typer.Exit(code=0)
+
+    rule_files = sorted(rules_dir.glob("*.json"))
+    if not rule_files:
+        console.print(f"[yellow]No rule files found in {rules_dir}[/yellow]")
+        raise typer.Exit(code=0)
+
+    # 2. Flatten all rules
+    all_rules = []
+    for rf in rule_files:
+        all_rules.extend(load_rules(rf))
+
+    # 3. Resolve conflicts
+    groups = ConflictResolver(role_overrides=None).resolve(all_rules)
+
+    # 4. HUMAN_REQUIRED gate (COMP-02)
+    human_required = [g for g in groups if g.resolution_status == "HUMAN_REQUIRED"]
+    if human_required:
+        console.print("[red bold]Cannot compile: unresolved conflicts require human review.[/red bold]")
+        for group in human_required:
+            console.print(f"  - {group.topic_keyword}")
+        console.print("Run [bold]python -m src.cli conflicts[/bold] to review.")
+        raise typer.Exit(code=1)
+
+    # 5. Group resolved rules by scope
+    scoped = _group_rules_by_scope(all_rules, groups)
+
+    if not scoped:
+        console.print("[yellow]No rules to compile after conflict resolution.[/yellow]")
+        raise typer.Exit(code=0)
+
+    # 6. Compile one skill per scope
+    compiled_count = 0
+    for scope, (scope_rules_list, scope_groups_list) in scoped.items():
+        client = anthropic.Anthropic()
+        compiler = SkillCompiler(client=client)
+        try:
+            skill = compiler.compile(rules=scope_rules_list, conflict_groups=scope_groups_list)
+        except ValidationError as exc:
+            console.print(f"[red]LLM output failed Skill schema validation for scope '{scope}'[/red]")
+            console.print(str(exc))
+            raise typer.Exit(code=1)
+
+        path = save_skill(skill, skills_dir)
+        console.print(f"[green]Skill written[/green] -> {path}")
+
+        writer = WikiWriter(wiki_dir=wiki_dir)
+        writer.write_skill_page(skill)
+        writer.update_index(skill)
+        writer.append_log(skill)
+        compiled_count += 1
+
+    # 7. Final summary
+    console.print(f"[bold]Done.[/bold] {compiled_count} skill(s) compiled to {skills_dir}/")
+
+
 if __name__ == "__main__":
     app()
