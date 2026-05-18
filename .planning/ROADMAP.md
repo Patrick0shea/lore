@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Pydantic models, storage layer, Slack ingestor, and test fixtures — everything downstream depends on these contracts
 - [x] **Phase 2: Extraction and Conflict Core** - LLM extraction, conflict detection, trust scoring, and human review CLI — this is the product (completed 2026-05-17)
-- [ ] **Phase 3: Compilation and Output** - Compiler, wiki writer, and full CLI surface area
+- [x] **Phase 3: Compilation and Output** - Compiler, wiki writer, and full CLI surface area (completed 2026-05-18)
 
 ## Phase Details
 
@@ -78,4 +78,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete   | 2026-05-17 |
 | 2. Extraction and Conflict Core | 3/3 | Complete   | 2026-05-17 |
-| 3. Compilation and Output | 2/3 | In Progress|  |
+| 3. Compilation and Output | 3/3 | Complete   | 2026-05-18 |

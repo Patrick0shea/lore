@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-05-16)
 
 **Core value:** Surface the fact that your team has contradictory processes — "you have 3 different refund policies, here they are" — so companies can see and resolve what's buried in their Slack history.
-**Current focus:** Phase 3 in progress — 03-02 complete; WikiWriter and compile CLI done; 03-03 (final output/reporting) next
+**Current focus:** Phase 3 COMPLETE — all 3 plans done; lint and query CLI subcommands operational; full E2E smoke test verified
 
 ## Current Position
 
-Phase: 3 of 3 (Compilation and Output) — IN PROGRESS
-Plan: 2 of 3 in current phase — DONE
-Status: 03-02 complete, WikiWriter (WIKI-01/02/03), compile CLI subcommand, 7-test suite operational
-Last activity: 2026-05-18 — Completed 03-02 (WikiWriter, compile subcommand, tests/test_wiki_writer.py)
+Phase: 3 of 3 (Compilation and Output) — COMPLETE
+Plan: 3 of 3 in current phase — DONE
+Status: 03-03 complete, lint + query CLI subcommands, E2E smoke test verified, 41-test suite operational
+Last activity: 2026-05-18 — Completed 03-03 (lint subcommand, query subcommand, end-to-end smoke test)
 
-Progress: [██████▒▒▒▒] 67% (Phase 3: 2/3 plans complete)
+Progress: [██████████] 100% (Phase 3: 3/3 plans complete — ALL PHASES DONE)
 
 ## Performance Metrics
 
@@ -29,7 +29,7 @@ Progress: [██████▒▒▒▒] 67% (Phase 3: 2/3 plans complete)
 |-------|-------|-------|----------|
 | 01-foundation | 4/4 | ~8 min | ~2 min |
 | 02-extraction-and-conflict-core | 3/3 | ~8 min | ~2.7 min |
-| 03-compilation-and-output | 2/3 | ~4 min | ~2 min |
+| 03-compilation-and-output | 3/3 | ~6 min | ~2 min |
 
 **Recent Trend:**
 - Last 5 plans: 02-01 (~2 min), 02-02 (~3 min), 02-03 (~3 min), 03-01 (~2 min), 03-02 (~2 min)
@@ -77,10 +77,13 @@ Recent decisions affecting current work:
 - [03-02]: _group_rules_by_scope uses id() comparison to track candidate membership — avoids Pydantic equality edge cases
 - [03-02]: compile gates on HUMAN_REQUIRED before any LLM call — exits 1 with blocking topic keywords list (COMP-02)
 - [03-02]: compile command uses @app.command(name="compile") with def compile_skills — avoids shadowing Python built-in
+- [03-03]: lint exits 0 when skills/ dir missing or empty — graceful, user may not have run compile yet
+- [03-03]: query breaks after first matching line per file — keeps output scannable without line flood
+- [03-03]: query searches skills/*.json and wiki/**/*.md in a single candidate list pass
 
 ### Pending Todos
 
-- Phase 3: 03-03 (final plan — reporting/summary output)
+- All phases complete. Pre-launch: validate SlackIngestor against real exports; calibrate TRUST_THRESHOLD; migrate MODEL to claude-sonnet-4-6 before 2026-06-15.
 
 ### Blockers/Concerns
 
@@ -91,5 +94,5 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-05-18
-Stopped at: Completed 03-02-PLAN.md (WikiWriter, compile CLI subcommand, 7-test suite). Phase 3: 2/3 plans complete.
+Stopped at: Completed 03-03-PLAN.md (lint subcommand, query subcommand, E2E smoke test). Phase 3: 3/3 complete. ALL PHASES DONE.
 Resume file: None

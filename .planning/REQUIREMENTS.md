@@ -44,8 +44,8 @@
 
 - [ ] **CLI-01**: User can run `python -m src.cli ingest --source <path>` to parse a Slack export and produce normalized records
 - [x] **CLI-02**: User can run `python -m src.cli conflicts` to view all unresolved conflicts, see trust score breakdowns, and identify HUMAN_REQUIRED items requiring manual resolution
-- [ ] **CLI-03**: User can run `python -m src.cli lint` to validate all files in skills/ against the Skill Pydantic schema and report any invalid files
-- [ ] **CLI-04**: User can run `python -m src.cli query "<text>"` to search skills/ and wiki/ for keyword matches and return matching content
+- [x] **CLI-03**: User can run `python -m src.cli lint` to validate all files in skills/ against the Skill Pydantic schema and report any invalid files
+- [x] **CLI-04**: User can run `python -m src.cli query "<text>"` to search skills/ and wiki/ for keyword matches and return matching content
 
 ### Tests & Fixtures
 
@@ -117,8 +117,8 @@
 | WIKI-01 | Phase 3 | Complete |
 | WIKI-02 | Phase 3 | Complete |
 | WIKI-03 | Phase 3 | Complete |
-| CLI-03 | Phase 3 | Pending |
-| CLI-04 | Phase 3 | Pending |
+| CLI-03 | Phase 3 | Complete |
+| CLI-04 | Phase 3 | Complete |
 
 **Coverage:**
 - v1 requirements: 29 total
