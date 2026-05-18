@@ -324,5 +324,69 @@ def compile_skills(
     console.print(f"[bold]Done.[/bold] {compiled_count} skill(s) compiled to {skills_dir}/")
 
 
+@app.command()
+def lint(
+    skills_dir: Path = typer.Option(Path("skills"), "--skills-dir"),
+) -> None:
+    """Validate all files in skills/ against the Skill Pydantic schema."""
+    from pydantic import ValidationError
+    from rich.table import Table
+
+    from src.models.skill import Skill
+
+    skill_files = sorted(skills_dir.glob("*.json")) if skills_dir.exists() else []
+
+    if not skill_files:
+        console.print("[yellow]No skill files found to lint.[/yellow]")
+        raise typer.Exit(code=0)
+
+    table = Table(show_header=True, show_lines=True)
+    table.add_column("File")
+    table.add_column("Status")
+    table.add_column("Error")
+
+    any_failed = False
+    for path in skill_files:
+        try:
+            Skill.model_validate_json(path.read_text(encoding="utf-8"))
+            table.add_row(path.name, "[green]PASS[/green]", "")
+        except ValidationError as e:
+            table.add_row(path.name, "[red]FAIL[/red]", str(e).split("\n")[0])
+            any_failed = True
+
+    console.print(table)
+    if any_failed:
+        raise typer.Exit(code=1)
+
+
+@app.command()
+def query(
+    text: str = typer.Argument(..., help="Text to search for"),
+    skills_dir: Path = typer.Option(Path("skills"), "--skills-dir"),
+    wiki_dir: Path = typer.Option(Path("wiki"), "--wiki-dir"),
+) -> None:
+    """Search skills/ and wiki/ for keyword matches and return matching content."""
+    needle = text.lower()
+    found_any = False
+
+    candidates = (
+        list(skills_dir.glob("*.json")) if skills_dir.exists() else []
+    ) + (
+        list(wiki_dir.rglob("*.md")) if wiki_dir.exists() else []
+    )
+
+    for path in candidates:
+        content = path.read_text(encoding="utf-8")
+        if needle in content.lower():
+            for line in content.splitlines():
+                if needle in line.lower():
+                    console.print(f"[bold]{path}[/bold]: {line.strip()}")
+                    found_any = True
+                    break  # one matching line per file
+
+    if not found_any:
+        console.print(f"[yellow]No matches found for '{text}'[/yellow]")
+
+
 if __name__ == "__main__":
     app()
