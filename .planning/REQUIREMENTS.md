@@ -30,9 +30,9 @@
 
 ### Compilation
 
-- [ ] **COMP-01**: System uses LLM to compile a set of resolved ExtractedRules into a structured Skill JSON following the Skill Pydantic model
-- [ ] **COMP-02**: Skill JSON output is validated against the Skill Pydantic model before writing; invalid output triggers a visible error (not silent failure)
-- [ ] **COMP-03**: System writes validated Skill JSON to skills/{skill_name}.json
+- [x] **COMP-01**: System uses LLM to compile a set of resolved ExtractedRules into a structured Skill JSON following the Skill Pydantic model
+- [x] **COMP-02**: Skill JSON output is validated against the Skill Pydantic model before writing; invalid output triggers a visible error (not silent failure)
+- [x] **COMP-03**: System writes validated Skill JSON to skills/{skill_name}.json
 
 ### Wiki Output
 
@@ -111,9 +111,9 @@
 | CLI-02 | Phase 2 | Complete |
 | TEST-04 | Phase 2 | Complete |
 | TEST-05 | Phase 2 | Complete |
-| COMP-01 | Phase 3 | Pending |
-| COMP-02 | Phase 3 | Pending |
-| COMP-03 | Phase 3 | Pending |
+| COMP-01 | Phase 3 | Complete |
+| COMP-02 | Phase 3 | Complete |
+| COMP-03 | Phase 3 | Complete |
 | WIKI-01 | Phase 3 | Pending |
 | WIKI-02 | Phase 3 | Pending |
 | WIKI-03 | Phase 3 | Pending |

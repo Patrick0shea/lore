@@ -9,19 +9,19 @@ See: .planning/PROJECT.md (updated 2026-05-16)
 
 ## Current Position
 
-Phase: 2 of 3 (Extraction and Conflict Core) — COMPLETE
-Plan: 3 of 3 in current phase — DONE (Phase 3 next)
-Status: 02-03 complete, full ingest->extract->conflicts pipeline operational
-Last activity: 2026-05-17 — Completed 02-03 (ConflictResolver, trust scoring, extract/conflicts CLI, 8-case test suite)
+Phase: 3 of 3 (Compilation and Output) — IN PROGRESS
+Plan: 1 of 3 in current phase — DONE
+Status: 03-01 complete, Skill model, SkillCompiler, and store extensions operational
+Last activity: 2026-05-18 — Completed 03-01 (Skill Pydantic model, SkillCompiler, save_skill/load_skill, 6-test suite)
 
-Progress: [██████████] 100% (Phase 2 complete)
+Progress: [███▒▒▒▒▒▒▒] 33% (Phase 3: 1/3 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
+- Total plans completed: 7
 - Average duration: ~2 min
-- Total execution time: ~13 min
+- Total execution time: ~15 min
 
 **By Phase:**
 
@@ -29,6 +29,7 @@ Progress: [██████████] 100% (Phase 2 complete)
 |-------|-------|-------|----------|
 | 01-foundation | 4/4 | ~8 min | ~2 min |
 | 02-extraction-and-conflict-core | 3/3 | ~8 min | ~2.7 min |
+| 03-compilation-and-output | 1/3 | ~2 min | ~2 min |
 
 **Recent Trend:**
 - Last 5 plans: 01-03 (~2 min), 01-04 (~2 min), 02-01 (~2 min), 02-02 (~3 min), 02-03 (~3 min)
@@ -68,6 +69,10 @@ Recent decisions affecting current work:
 - [02-03]: group_by_keyword() uses greedy single-pass assignment — adequate for current scale, revisit with graph approach if rule count exceeds thousands
 - [02-03]: conflicts CLI exits 0 when no rules directory found — graceful not error, user may not have run extract yet
 - [02-03]: conflicts CLI exits 1 only on HUMAN_REQUIRED — enables CI/CD pipeline gating
+- [03-01]: SkillCompiler._get_next_version uses lazy load_skill import inside try/except — avoids circular import, falls back to version=1 on any read error
+- [03-01]: confidence_score = mean of winning candidates' trust.total_score in AUTO_RESOLVED groups; 1.0 when no groups (uncontested rules have implicit full confidence)
+- [03-01]: ValidationError not caught in SkillCompiler.compile() — COMP-02 requires visible errors; CLI caller catches and displays context
+- [03-01]: MODEL constant duplicated in skill_compiler.py (not shared) — single-file scope is clearer at current scale
 
 ### Pending Todos
 
@@ -81,6 +86,6 @@ Recent decisions affecting current work:
 
 ## Session Continuity
 
-Last session: 2026-05-17
-Stopped at: Completed 02-03-PLAN.md (ConflictResolver, CLI pipeline, resolver tests). Phase 2: 3/3 plans COMPLETE.
+Last session: 2026-05-18
+Stopped at: Completed 03-01-PLAN.md (Skill model, SkillCompiler, store extensions, 6-test suite). Phase 3: 1/3 plans complete.
 Resume file: None
